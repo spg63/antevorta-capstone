@@ -32,6 +32,7 @@ def validate_prior_performance_args(prior_performance: float) -> None:
 class ScoutBee(BeeSubject):
     def __init__(self, agent: Agent) -> None:
         super().__init__(agent=agent)
+        self.fitness: float = 0.0
         self.update_fitness()
 
     def calculate_fitness(

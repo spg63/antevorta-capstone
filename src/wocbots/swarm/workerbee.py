@@ -1,21 +1,15 @@
 from wocbots.agents.agent import Agent
-from wocbots.interaction import Encounter
-from wocbots.swarm.encounterdata import EncounterData
-from wocbots.swarm.observer import BeeObserver
+
+MAX_NUMBER_OF_JUMPS: int = 2
 
 
-class WorkerBee(BeeObserver):
-    def __init__(self, agent: Agent, encounter_data: EncounterData) -> None:
-        super().__init__()
-        self.agent = agent
-        self.encounter_data = encounter_data
+class WorkerBee:
+    def __init__(self, agent: Agent) -> None:
+        self.agent: Agent = agent
+        self.jumps: int = 0
 
-    def notify(self, presenter: Agent) -> None:
-        encounter = Encounter(
-            a=self.agent,
-            b=presenter,
-            scoring_policy=self.encounter_data.scoring_policy,
-            history_store=self.encounter_data.history_store,
-            interaction_policy=self.encounter_data.interaction_policy,
-        )
-        encounter.process()
+    def get_agent(self) -> Agent:
+        return self.agent
+
+    def can_jump(self) -> bool:
+        return self.jumps < MAX_NUMBER_OF_JUMPS
