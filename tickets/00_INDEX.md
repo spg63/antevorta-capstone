@@ -181,7 +181,7 @@ ticket first (the what), then its plan (the how).
 | W1-02 | `W1-02_ground-truth-build-extract.md` | antevorta-db ground-truth build + reference extraction | W1-01 — **✅ (reviewed: Sarjit Kaswala, 2026-10-25)** |
 | W1-03 | `W1-03_hollywood-etl-transforms.md` | ETL: join, clean, transforms (labels excluded) | W1-01 — **✅ (reviewed: Sarjit Kaswala, 2026-10-25)** |
 | W1-04 | `W1-04_labels-validation-gate.md` | Labels + validation + the reconciliation GATE (escalates) | W1-02, W1-03 — **✅ (reviewed: Matt Ward, 2026-10-26; stakeholder gate ruling: 2026-10-28)** |
-| W1-05 | `W1-05_splits-normalization.md` | Splits + normalization + leakage guards | W1-04 — **✅ (reviewed: Zain, 2026-11-16)** |
+| W1-05 | `W1-05_splits-normalization.md` | Splits + normalization + leakage guards | W1-04 — **✅ (reviewed: Zain Al Bassam, 2026-11-16)** |
 | W1-06 | `W1-06_anchor-analysis.md` | Anchor analysis (RESULT block) | W1-05 |
 
 ## Wave W2 — Agent layer
@@ -215,7 +215,7 @@ ticket first (the what), then its plan (the how).
 
 | ID | File | Title | Blocked by |
 |---|---|---|---|
-| W5-01 | `W5-01_baseline-mlp.md` | The monolithic MLP baseline | W1-05 |
+| W5-01 | `W5-01_baseline-mlp.md` | The monolithic MLP baseline | W1-05 — **implemented; independent review pending** |
 | W5-02 | `W5-02_matched-comparison.md` | Matched head-to-head + epoch sweep (experiment) | W2-03, **W4-04 (merge)**, W5-01 |
 | W5-03 | `W5-03_robustness-contrasts.md` | Feature-removal contrasts (experiment) | W5-02 |
 | W5-04 | `W5-04_crowd-scaling.md` | 26-agent scaling run (experiment) | W5-02 |

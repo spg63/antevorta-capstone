@@ -1,7 +1,7 @@
 # Agent Handoff
 
-**Last updated:** 2026-11-22 (Codex HANDOFF) on `sarjit/w1-06-anchor-analysis`:
-W1-06 is implemented locally and awaits independent review.
+**Last updated:** 2026-11-30 (Codex HANDOFF) on `zainalbassam/W5-01-baseline-mlp`
+at `26e92fd`; resolving the merge from `origin/develop` (`696d85d`).
 
 > **HOW THIS FILE WORKS (do not delete this box).** This is the repo's living state journal — the first
 > thing every new session reads after the preamble. Rules:
@@ -20,7 +20,54 @@ W1-06 is implemented locally and awaits independent review.
 > 4. Write for someone with zero context beyond the preamble. No unexplained abbreviations, no "as
 >    discussed." If you invented a name this session, define it.
 
-## CURRENT STATE (2026-11-22, W1-06 handoff)
+## CURRENT STATE (2026-11-30, W5-01 clean-SHA results verified)
+
+- **Done:** W5-01 implementation is committed at `a93d727d`. The
+  [ten-seed manifest](results/manifests/w5_01_baseline_mlp_20261130T211605Z_a93d727d.json) was committed at `7f89dd7` and records that
+  clean implementation SHA. A fresh run reproduced the config, per-run metrics, input
+  identities, and aggregates exactly. The matched-five accuracy waiver remains recorded in the ticket.
+- **In flight / blocked:** Independent W5-01 review is pending. W1-06 implementation
+  merged into `develop` in PR #49. Its index entry still awaits closure.
+- **Owner-attention:** The session driver owns arranging independent review and recording the
+  reviewer's identity and date in the index.
+- **Next step:** Submit the implementation and clean-SHA evidence for independent review.
+- **Five-minute test:** Run `pytest tests/unit/test_w5_01_baseline_mlp.py -m 'not slow' -q`.
+  The latest review passed Ruff, formatting, mypy, and all 11 W5-01 tests including Hollywood.
+
+## PRIOR (2026-11-30, W5-01 accuracy waiver recorded)
+
+- **Done:** W5-01 baseline and both ablations run through the harness. The stakeholder waived the
+  matched five-feature accuracy band after the curve peaked at 73.01% ± 1.03 pp at epoch 43.
+  The all-feature 50-epoch result was 74.63% ± 0.59 pp. Both remaining gates passed.
+- **In flight / blocked:** The ticket and index record the ruling. The reference evidence at
+  `results/manifests/w5_01_baseline_mlp_20261130T204159Z_fcd1a580.json` records the pre-commit
+  tree. Independent review is pending.
+- **Owner-attention:** The session driver owns committing the implementation and arranging
+  independent review. Record the review identity and date at the index status flip.
+- **Next step:** After the implementation commit, regenerate the manifest against its clean SHA
+  and submit the full change for independent review.
+- **Five-minute test:** Full pytest including Hollywood finished with 349 passed and 2 expected
+  failures. Ruff, formatting, and mypy passed. For a quick rerun use
+  `pytest tests/unit/test_w5_01_baseline_mlp.py -m 'not slow' -q` with a working Python environment.
+
+## PRIOR (2026-11-30, W5-01 reproduction gate failed)
+
+- **Done:** W5-01 baseline runner, harness registration, YAML, and tests are in place. The
+  fixed split regenerated with the W1-05 builder. Ruff, formatting, mypy, and the one-seed
+  smoke passed.
+- **In flight / blocked:** The 10-seed all-feature 50-epoch accuracy was 74.63% ± 0.59 pp.
+  The matched five-feature curve peaked at epoch 43 with 73.01% ± 1.03 pp, below the
+  73.8% floor. Full pytest had 348 passes, 2 expected failures, and this one failure.
+  The dirty-SHA diagnostic manifest is at
+  `/tmp/w5-01-pytest/test_hollywood_baseline_reprod0/w5_01_baseline_mlp_20261130T204159Z_fcd1a580.json`.
+- **Owner-attention:** The stakeholder needs to adjudicate the reproduction miss.
+  The session driver owns the implementation commit. Independent review remains open.
+- **Next step:** Review the diagnostic manifest and rule on the reproduction miss. Generate
+  the reference manifest on the committed implementation once the gate is resolved.
+- **Five-minute test:** `PYTHONPATH=src:.venv/lib/python3.13/site-packages /tmp/w5-01-runtime-parts/python/bin/python3.13 -m pytest tests/unit/test_w5_01_baseline_mlp.py -m 'not slow' -q`.
+  The temporary interpreter supplies the missing Python 3.13 standard library.
+
+## PRIOR (2026-11-22, W1-06 handoff)
 
 - **Done:** W1-06 has a seeded train-only ranking command, a committed-ready ranking
   artifact, a filled RESULT block, and stakeholder ruling to retain `budget` for the
@@ -35,6 +82,24 @@ W1-06 is implemented locally and awaits independent review.
   run the full pytest suite to completion before ticket-close bookkeeping.
 - **Five-minute test:** `.venv/bin/python -m pytest -q tests/unit/data/test_anchor_analysis.py`
   and `uv run python scripts/run_w1_06_anchor_analysis.py --seed 42` exercise the focused path.
+
+## PRIOR (2026-11-16, W1-05 completion recorded)
+
+- **Done:** The session driver confirms W1-05 is implemented and has updated
+  `tickets/00_INDEX.md` to ✅ with review by Zain Al Bassam dated 2026-11-16.
+  W5-01's W1-05 prerequisite is now satisfied in the local index.
+- **In flight / blocked:** W5-01 is assigned in REVIEW mode; its implementation
+  diff, tests, and experiment evidence have not yet been reviewed in this session.
+  The local index update and this handoff update are uncommitted. The earlier
+  handoff's W1-05 pending-review status is superseded by the driver's update.
+- **Owner-attention:** The session driver owns committing the status bookkeeping.
+  No W5-01 review sign-off has been issued; this handoff update does not certify
+  W5-01 implementation or experiment results.
+- **Next step:** Resume the W5-01 read-only review against its ticket and spec,
+  identifying the full implementation diff and verifying tests and manifests.
+- **Five-minute test:** `git diff --check` validates the bookkeeping edits;
+  `git status --short` shows the local index and handoff changes. No code tests
+  were run for this documentation-only update.
 
 ## PRIOR (2026-11-14, PR #46 review fixes implemented)
 

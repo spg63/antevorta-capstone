@@ -1,0 +1,24 @@
+name: w5_01_baseline_mlp
+kind: w5_01_baseline_mlp
+seed: 20260810
+n_runs: 10
+params:
+  labeled_sqlite: data/processed/movies.sqlite
+  split_artifact: data/derived/split_v1.json
+  variants:
+    all_features:
+      require_all_features: true
+      features: [budget, vote_count, vote_average, tmdb_popularity, runtime, tmdb_vote_average,
+                 tmdb_vote_count, ml_vote_average, ml_vote_count]
+      epochs: [5, 50]
+    matched_five:
+      features: [budget, vote_count, vote_average, runtime, tmdb_popularity]
+      epochs: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+               21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40,
+               41, 42, 43, 44, 45, 46, 47, 48, 49, 50]
+    minus_vote_count:
+      features: [budget, vote_average, runtime, tmdb_popularity]
+      epochs: [5, 50]
+    minus_runtime:
+      features: [budget, vote_count, vote_average, tmdb_popularity]
+      epochs: [5, 50]
