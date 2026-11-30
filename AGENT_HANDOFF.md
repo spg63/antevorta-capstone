@@ -1,7 +1,7 @@
 # Agent Handoff
 
 **Last updated:** 2026-11-30 (Codex HANDOFF) on `zainalbassam/W5-01-baseline-mlp`
-at `7f89dd7`; clean-SHA results are committed and this documentation update is uncommitted.
+at `26e92fd`; resolving the merge from `origin/develop` (`696d85d`).
 
 > **HOW THIS FILE WORKS (do not delete this box).** This is the repo's living state journal — the first
 > thing every new session reads after the preamble. Rules:
@@ -26,7 +26,8 @@ at `7f89dd7`; clean-SHA results are committed and this documentation update is u
   [ten-seed manifest](results/manifests/w5_01_baseline_mlp_20261130T211605Z_a93d727d.json) was committed at `7f89dd7` and records that
   clean implementation SHA. A fresh run reproduced the config, per-run metrics, input
   identities, and aggregates exactly. The matched-five accuracy waiver remains recorded in the ticket.
-- **In flight / blocked:** Independent W5-01 review is pending.
+- **In flight / blocked:** Independent W5-01 review is pending. W1-06 implementation
+  merged into `develop` in PR #49. Its index entry still awaits closure.
 - **Owner-attention:** The session driver owns arranging independent review and recording the
   reviewer's identity and date in the index.
 - **Next step:** Submit the implementation and clean-SHA evidence for independent review.
@@ -65,6 +66,22 @@ at `7f89dd7`; clean-SHA results are committed and this documentation update is u
   the reference manifest on the committed implementation once the gate is resolved.
 - **Five-minute test:** `PYTHONPATH=src:.venv/lib/python3.13/site-packages /tmp/w5-01-runtime-parts/python/bin/python3.13 -m pytest tests/unit/test_w5_01_baseline_mlp.py -m 'not slow' -q`.
   The temporary interpreter supplies the missing Python 3.13 standard library.
+
+## PRIOR (2026-11-22, W1-06 handoff)
+
+- **Done:** W1-06 has a seeded train-only ranking command, a committed-ready ranking
+  artifact, a filled RESULT block, and stakeholder ruling to retain `budget` for the
+  §9.2 reference setup. `scripts/README.md` now documents the command and prerequisites.
+  Focused anchor tests, ruff, formatting, and mypy passed.
+- **In flight / blocked:** The W1-06 changes are uncommitted. The ticket cannot close until
+  an implementer-independent review occurs; the previous full pytest attempt did not capture
+  a final result in the interactive window.
+- **Owner-attention:** The session driver must obtain independent review, adjudicate any
+  findings, commit accepted changes, then record the review in `tickets/00_INDEX.md`.
+- **Next step:** Review the W1-06 diff against `tickets/W1-06_anchor-analysis_PLAN.md` and
+  run the full pytest suite to completion before ticket-close bookkeeping.
+- **Five-minute test:** `.venv/bin/python -m pytest -q tests/unit/data/test_anchor_analysis.py`
+  and `uv run python scripts/run_w1_06_anchor_analysis.py --seed 42` exercise the focused path.
 
 ## PRIOR (2026-11-16, W1-05 completion recorded)
 
