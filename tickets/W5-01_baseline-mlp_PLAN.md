@@ -1,6 +1,6 @@
 # W5-01 plan — Monolithic MLP baseline
 
-- **Status:** Approved and implemented. Independent review and clean-SHA results evidence are pending.
+- **Status:** Approved and implemented. Clean-SHA results are committed. Independent review is pending.
 - **Ticket:** [W5-01](W5-01_baseline-mlp.md)
 - **Prerequisite:** W1-05. **Downstream:** W5-02 and W7-03.
 - **Binding material:** Implementation spec §§9.1–9.2 and the [mandatory preamble](01_MANDATORY_PREAMBLE.md).
@@ -91,11 +91,11 @@ The all-feature 50-epoch result was **74.63% ± 0.59 percentage points**. The ma
 peaked at **73.01% ± 1.03 percentage points at epoch 43**. On 2026-11-30, the stakeholder waived
 the matched-five peak accuracy band. The all-feature band and matched-five peak epoch gates passed
 and remain binding. See the [ticket ruling](W5-01_baseline-mlp.md#stakeholder-ruling-2026-11-30)
-and the [ten-seed manifest](../results/manifests/w5_01_baseline_mlp_20261130T204159Z_fcd1a580.json).
-The manifest retains its original pre-commit provenance.
+and the [committed ten-seed manifest](../results/manifests/w5_01_baseline_mlp_20261130T211605Z_a93d727d.json).
+The manifest records implementation commit `a93d727d`.
 
 ## 13. Definition of done
 
 Ruff, formatting, mypy, and the full pytest suite passed after the waiver, with **349 passed and
-2 expected failures**. Formal closure requires the clean-SHA reference manifest and independent
-sign-off, followed by the index status update and handoff. The ticket has no RESULT block.
+2 expected failures**. The clean-SHA reference manifest is committed. Formal closure requires
+independent sign-off, followed by the index status update and handoff. The ticket has no RESULT block.

@@ -1,7 +1,7 @@
 # Agent Handoff
 
 **Last updated:** 2026-11-30 (Codex HANDOFF) on `zainalbassam/W5-01-baseline-mlp`
-at `fcd1a58`; implementation, waiver, and evidence are uncommitted.
+at `7f89dd7`; clean-SHA results are committed and this documentation update is uncommitted.
 
 > **HOW THIS FILE WORKS (do not delete this box).** This is the repo's living state journal — the first
 > thing every new session reads after the preamble. Rules:
@@ -20,7 +20,20 @@ at `fcd1a58`; implementation, waiver, and evidence are uncommitted.
 > 4. Write for someone with zero context beyond the preamble. No unexplained abbreviations, no "as
 >    discussed." If you invented a name this session, define it.
 
-## CURRENT STATE (2026-11-30, W5-01 accuracy waiver recorded)
+## CURRENT STATE (2026-11-30, W5-01 clean-SHA results verified)
+
+- **Done:** W5-01 implementation is committed at `a93d727d`. The
+  [ten-seed manifest](results/manifests/w5_01_baseline_mlp_20261130T211605Z_a93d727d.json) was committed at `7f89dd7` and records that
+  clean implementation SHA. A fresh run reproduced the config, per-run metrics, input
+  identities, and aggregates exactly. The matched-five accuracy waiver remains recorded in the ticket.
+- **In flight / blocked:** Independent W5-01 review is pending.
+- **Owner-attention:** The session driver owns arranging independent review and recording the
+  reviewer's identity and date in the index.
+- **Next step:** Submit the implementation and clean-SHA evidence for independent review.
+- **Five-minute test:** Run `pytest tests/unit/test_w5_01_baseline_mlp.py -m 'not slow' -q`.
+  The latest review passed Ruff, formatting, mypy, and all 11 W5-01 tests including Hollywood.
+
+## PRIOR (2026-11-30, W5-01 accuracy waiver recorded)
 
 - **Done:** W5-01 baseline and both ablations run through the harness. The stakeholder waived the
   matched five-feature accuracy band after the curve peaked at 73.01% ± 1.03 pp at epoch 43.

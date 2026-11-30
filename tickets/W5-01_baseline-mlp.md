@@ -59,5 +59,5 @@ the measured result with the session driver. The curve peaked at epoch 43 with 7
 points over 10 seeds. The peak epoch gate remains 35–50. The all-feature 50-epoch result of
 74.63% ± 0.59 percentage points passed its unchanged accuracy band.
 
-Evidence is in `results/manifests/w5_01_baseline_mlp_20261130T204159Z_fcd1a580.json`, which records
-the pre-commit working tree as `fcd1a580+dirty` (short SHA).
+The [committed ten-seed manifest](../results/manifests/w5_01_baseline_mlp_20261130T211605Z_a93d727d.json)
+records the clean implementation commit `a93d727d`.
