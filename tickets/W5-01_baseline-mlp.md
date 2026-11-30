@@ -51,3 +51,13 @@ Config-driven feature subsets for W5-02's robustness contrasts: all-features, mi
 
 - Baseline runs from config through the standard harness; epoch curve + removal variants manifest-recorded;
   optimum in the published band.
+
+## Stakeholder ruling (2026-11-30)
+
+The stakeholder waived the published accuracy band for the matched five-feature curve after reviewing
+the measured result with the session driver. The curve peaked at epoch 43 with 73.01% ± 1.03 percentage
+points over 10 seeds. The peak epoch gate remains 35–50. The all-feature 50-epoch result of
+74.63% ± 0.59 percentage points passed its unchanged accuracy band.
+
+Evidence is in `results/manifests/w5_01_baseline_mlp_20261130T204159Z_fcd1a580.json`, which records
+the pre-commit working tree as `fcd1a580+dirty` (short SHA).

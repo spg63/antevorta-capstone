@@ -16,6 +16,7 @@ from pathlib import Path
 import numpy as np
 
 from wocbots.experiments import agent_table as _agent_table  # noqa: F401
+from wocbots.experiments import baseline_mlp as _baseline_mlp  # noqa: F401
 from wocbots.experiments import crowd_build as _crowd_build  # noqa: F401
 from wocbots.experiments import kinds as _kinds  # noqa: F401  (import side effect: registers "dummy")
 from wocbots.experiments import mechanism_comparison as _mechanism_comparison  # noqa: F401

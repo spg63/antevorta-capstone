@@ -1,7 +1,7 @@
 # Agent Handoff
 
-**Last updated:** 2026-11-16 (Codex HANDOFF) on `zainalbassam/W5-01-baseline-mlp`
-at `3051c1d`: W1-05 completion recorded by the session driver; index and handoff edits are uncommitted.
+**Last updated:** 2026-11-30 (Codex HANDOFF) on `zainalbassam/W5-01-baseline-mlp`
+at `fcd1a58`; implementation, waiver, and evidence are uncommitted.
 
 > **HOW THIS FILE WORKS (do not delete this box).** This is the repo's living state journal — the first
 > thing every new session reads after the preamble. Rules:
@@ -20,7 +20,40 @@ at `3051c1d`: W1-05 completion recorded by the session driver; index and handoff
 > 4. Write for someone with zero context beyond the preamble. No unexplained abbreviations, no "as
 >    discussed." If you invented a name this session, define it.
 
-## CURRENT STATE (2026-11-16, W1-05 completion recorded)
+## CURRENT STATE (2026-11-30, W5-01 accuracy waiver recorded)
+
+- **Done:** W5-01 baseline and both ablations run through the harness. The stakeholder waived the
+  matched five-feature accuracy band after the curve peaked at 73.01% ± 1.03 pp at epoch 43.
+  The all-feature 50-epoch result was 74.63% ± 0.59 pp. Both remaining gates passed.
+- **In flight / blocked:** The ticket and index record the ruling. The reference evidence at
+  `results/manifests/w5_01_baseline_mlp_20261130T204159Z_fcd1a580.json` records the pre-commit
+  tree. Independent review is pending.
+- **Owner-attention:** The session driver owns committing the implementation and arranging
+  independent review. Record the review identity and date at the index status flip.
+- **Next step:** After the implementation commit, regenerate the manifest against its clean SHA
+  and submit the full change for independent review.
+- **Five-minute test:** Full pytest including Hollywood finished with 349 passed and 2 expected
+  failures. Ruff, formatting, and mypy passed. For a quick rerun use
+  `pytest tests/unit/test_w5_01_baseline_mlp.py -m 'not slow' -q` with a working Python environment.
+
+## PRIOR (2026-11-30, W5-01 reproduction gate failed)
+
+- **Done:** W5-01 baseline runner, harness registration, YAML, and tests are in place. The
+  fixed split regenerated with the W1-05 builder. Ruff, formatting, mypy, and the one-seed
+  smoke passed.
+- **In flight / blocked:** The 10-seed all-feature 50-epoch accuracy was 74.63% ± 0.59 pp.
+  The matched five-feature curve peaked at epoch 43 with 73.01% ± 1.03 pp, below the
+  73.8% floor. Full pytest had 348 passes, 2 expected failures, and this one failure.
+  The dirty-SHA diagnostic manifest is at
+  `/tmp/w5-01-pytest/test_hollywood_baseline_reprod0/w5_01_baseline_mlp_20261130T204159Z_fcd1a580.json`.
+- **Owner-attention:** The stakeholder needs to adjudicate the reproduction miss.
+  The session driver owns the implementation commit. Independent review remains open.
+- **Next step:** Review the diagnostic manifest and rule on the reproduction miss. Generate
+  the reference manifest on the committed implementation once the gate is resolved.
+- **Five-minute test:** `PYTHONPATH=src:.venv/lib/python3.13/site-packages /tmp/w5-01-runtime-parts/python/bin/python3.13 -m pytest tests/unit/test_w5_01_baseline_mlp.py -m 'not slow' -q`.
+  The temporary interpreter supplies the missing Python 3.13 standard library.
+
+## PRIOR (2026-11-16, W1-05 completion recorded)
 
 - **Done:** The session driver confirms W1-05 is implemented and has updated
   `tickets/00_INDEX.md` to ✅ with review by Zain Al Bassam dated 2026-11-16.

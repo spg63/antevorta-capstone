@@ -215,7 +215,7 @@ ticket first (the what), then its plan (the how).
 
 | ID | File | Title | Blocked by |
 |---|---|---|---|
-| W5-01 | `W5-01_baseline-mlp.md` | The monolithic MLP baseline | W1-05 |
+| W5-01 | `W5-01_baseline-mlp.md` | The monolithic MLP baseline | W1-05 — **implemented; independent review pending** |
 | W5-02 | `W5-02_matched-comparison.md` | Matched head-to-head + epoch sweep (experiment) | W2-03, **W4-04 (merge)**, W5-01 |
 | W5-03 | `W5-03_robustness-contrasts.md` | Feature-removal contrasts (experiment) | W5-02 |
 | W5-04 | `W5-04_crowd-scaling.md` | 26-agent scaling run (experiment) | W5-02 |

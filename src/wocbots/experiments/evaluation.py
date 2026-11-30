@@ -101,7 +101,7 @@ def agent_predictions(
     return preds
 
 
-def _classification_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> ClassificationMetrics:
+def classification_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> ClassificationMetrics:
     return ClassificationMetrics(
         accuracy=float(accuracy_score(y_true, y_pred)),
         precision=float(precision_score(y_true, y_pred, zero_division=0)),
@@ -139,7 +139,7 @@ def run_test_set(
         )
         y_pred.append(result.prediction.class_label)
 
-    metrics = _classification_metrics(test_data.y, np.array(y_pred, dtype=np.int_))
+    metrics = classification_metrics(test_data.y, np.array(y_pred, dtype=np.int_))
     return EvaluationSummary(
         metrics=metrics,
         participant_counts=[r.participant_count for r in state.sample_results],
@@ -217,7 +217,7 @@ def run_mechanism_comparison(
 
     n_samples = test_data.X.shape[0]
     metrics = {
-        key: _classification_metrics(
+        key: classification_metrics(
             test_data.y,
             np.array(predictions[key], dtype=np.int_),
         )
