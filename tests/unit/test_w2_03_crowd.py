@@ -424,9 +424,17 @@ def test_crowd_manifest_records_architecture_for_mlp() -> None:
 def test_build_crowd_creates_db_file() -> None:
     TEST_DB_DIR = os.path.join(f"{os.path.dirname(os.path.abspath(__file__))}", "persistance", "db")
     TEST_DB_FILE: str = "agents_trained.sqlite3"
+
+    os.remove(os.path.join(TEST_DB_DIR, TEST_DB_FILE))
+
     config = CrowdConfig(
         name="arch",
-        assignment=ExplicitAssignmentConfig(policy="explicit", agents=(("f0", "f1", "f2", "f3", "f4"),)),
+        assignment=ExplicitAssignmentConfig(policy="explicit", 
+                                            agents=(("f0",
+                                                     "f1",
+                                                     "f2",
+                                                     "f3",
+                                                     "f4"),)),
         classifier=ClassifierSpec(variant="mlp", epochs=5, hidden_width=32),
         confidence_weights=HOLLYWOOD_WEIGHTS,
     )
