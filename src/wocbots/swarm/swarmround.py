@@ -1,4 +1,5 @@
 import math
+from typing import Literal
 
 import numpy as np
 
@@ -69,11 +70,34 @@ class SwarmRound:
         for presenter in self.presenters:
             for watcher in presenter.observers:
                 if _is_valid_dissenter(presenter=presenter, watcher=watcher):
-                    presenter.deregister_observer(watcher)
+                    watcher.jumps += 1
                     self.unassigned_workers.append(watcher)
+            for unassigned_watcher in self.unassigned_workers:
+                if unassigned_watcher in presenter.observers:
+                    presenter.deregister_observer(unassigned_watcher)
 
     def assign_workers(self) -> None:
         while len(self.unassigned_workers) > 0:
             self.rng.shuffle(self.unassigned_workers)
             self._assign_proportionally()
             self._handle_dissenters()
+
+    def _tally_votes(self) -> tuple[int, int]:
+        votes_for_false: int = 0
+        votes_for_true: int = 0
+
+        for presenter in self.presenters:
+            if presenter.agent.current_prediction == 0:
+                votes_for_false += 1 + len(presenter.observers)
+            else:
+                votes_for_true += 1 + len(presenter.observers)
+
+        return votes_for_false, votes_for_true
+
+    def execute_round(self) -> tuple[Literal[0, 1], float]:
+        self.assign_workers()
+        [votes_for_false, votes_for_true] = self._tally_votes()
+        if votes_for_true >= votes_for_false:
+            return 1, float(votes_for_true) / len(self.participants)
+        else:
+            return 0, float(votes_for_false) / len(self.participants)

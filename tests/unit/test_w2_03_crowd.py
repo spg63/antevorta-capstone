@@ -429,12 +429,7 @@ def test_build_crowd_creates_db_file() -> None:
 
     config = CrowdConfig(
         name="arch",
-        assignment=ExplicitAssignmentConfig(policy="explicit", 
-                                            agents=(("f0",
-                                                     "f1",
-                                                     "f2",
-                                                     "f3",
-                                                     "f4"),)),
+        assignment=ExplicitAssignmentConfig(policy="explicit", agents=(("f0", "f1", "f2", "f3", "f4"),)),
         classifier=ClassifierSpec(variant="mlp", epochs=5, hidden_width=32),
         confidence_weights=HOLLYWOOD_WEIGHTS,
     )
